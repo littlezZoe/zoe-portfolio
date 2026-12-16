@@ -123,7 +123,7 @@
     transform: rotate(var(--tilt, 0deg));
     transition: transform .3s ease, box-shadow .3s ease;
     /* 开场：一张一张贴上墙（延迟由 JS 按 --pin-delay 逐张安排） */
-    animation: pin-up .55s cubic-bezier(.34, 1.3, .64, 1) var(--pin-delay, 0s) backwards;
+    animation: pin-up .65s cubic-bezier(.34, 1.3, .64, 1) var(--pin-delay, 0s) backwards;
   }
   @keyframes pin-up {
     from { opacity: 0; transform: rotate(calc(var(--tilt, 0deg) * 1.8)) translateY(-26px) scale(1.12); }
@@ -704,10 +704,10 @@ WORKS.forEach((w, i) => {
     ? `<img class="ph" src="${w.img}" alt="${w.title}" loading="lazy">`
     : `<div class="ph-emoji">✦</div>`;
   catCard.insertAdjacentHTML("beforebegin",
-    `<div class="polaroid" style="${s.pos};--tape:${s.tape};--tape-rot:${s.trot};--z:${s.z};--pin-delay:${(i * 0.14).toFixed(2)}s" data-idx="${i}" title="${w.title}">${media}</div>`);
+    `<div class="polaroid" style="${s.pos};--tape:${s.tape};--tape-rot:${s.trot};--z:${s.z};--pin-delay:${(i * 0.18).toFixed(2)}s" data-idx="${i}" title="${w.title}">${media}</div>`);
 });
 /* 猫站长压轴：所有作品贴完后再上墙 */
-catCard.style.setProperty("--pin-delay", (WORKS.length * 0.14).toFixed(2) + "s");
+catCard.style.setProperty("--pin-delay", (WORKS.length * 0.18).toFixed(2) + "s");
 wall.addEventListener("click", e => {
   const p = e.target.closest(".polaroid");
   if (!p || p.classList.contains("static")) return;
