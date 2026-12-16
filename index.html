@@ -342,7 +342,7 @@
     <div class="hero-art" data-page-node-id="fo0K0kSiYvSAXh3iqSIQoh">
       <!-- 照片墙：作品封面自动贴上来，猫猫站长在中间压轴 -->
       <div class="photo-wall" id="photoWall">
-        <div class="polaroid static" style="--x:30%;--y:67%;--w:34%;--tilt:5deg;--ar:4/4.2;--tape:rgba(53,104,93,.42);--tape-rot:-6deg;--z:9">
+        <div class="polaroid static" style="--x:30%;--y:60%;--w:36%;--tilt:5deg;--ar:4/4.2;--tape:rgba(53,104,93,.42);--tape-rot:-6deg;--z:9">
           <div class="ph-doodle">
             <!-- 手绘线稿猫 -->
             <svg viewBox="0 0 200 170" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -725,14 +725,14 @@ grid.addEventListener("click", e => {
 const catCard = document.querySelector("#photoWall .polaroid.static");
 /* 每张照片的专属位置：横纵坐标 / 宽度 / 歪斜角 / 照片比例 / 胶带颜色 / 层级 */
 const SLOTS = [
-  { pos: "--x:1%;--y:1%;--w:32%;--tilt:-4deg;--ar:4/3",     tape: "rgba(53,104,93,.4)",  trot: "-5deg", z: 1 },
-  { pos: "--x:35%;--y:0%;--w:33%;--tilt:3deg;--ar:4/3.4",   tape: "rgba(180,95,67,.4)",  trot: "4deg",  z: 2 },
-  { pos: "--x:69%;--y:3%;--w:31%;--tilt:-2deg;--ar:4/3",    tape: "rgba(79,118,160,.4)", trot: "-3deg", z: 3 },
-  { pos: "--x:18%;--y:22%;--w:32%;--tilt:2deg;--ar:4/3.2",  tape: "rgba(169,127,44,.4)", trot: "5deg",  z: 4 },
-  { pos: "--x:52%;--y:24%;--w:33%;--tilt:-3deg;--ar:4/3",   tape: "rgba(125,95,158,.4)", trot: "-4deg", z: 5 },
-  { pos: "--x:0%;--y:44%;--w:33%;--tilt:3deg;--ar:4/3.1",   tape: "rgba(180,95,67,.4)",  trot: "3deg",  z: 3 },
-  { pos: "--x:35%;--y:48%;--w:32%;--tilt:-2deg;--ar:4/3",   tape: "rgba(53,104,93,.4)",  trot: "-4deg", z: 6 },
-  { pos: "--x:69%;--y:45%;--w:32%;--tilt:4deg;--ar:4/3",    tape: "rgba(125,95,158,.4)", trot: "-2deg", z: 7 }
+  { pos: "--x:0%;--y:0%;--w:38%;--tilt:-5deg;--ar:4/3",     tape: "rgba(53,104,93,.4)",  trot: "-5deg", z: 1 },
+  { pos: "--x:33%;--y:3%;--w:38%;--tilt:3deg;--ar:4/3.4",   tape: "rgba(180,95,67,.4)",  trot: "4deg",  z: 2 },
+  { pos: "--x:64%;--y:1%;--w:36%;--tilt:-3deg;--ar:4/3",    tape: "rgba(79,118,160,.4)", trot: "-3deg", z: 3 },
+  { pos: "--x:12%;--y:20%;--w:37%;--tilt:2deg;--ar:4/3.2",  tape: "rgba(169,127,44,.4)", trot: "5deg",  z: 4 },
+  { pos: "--x:53%;--y:21%;--w:37%;--tilt:-2deg;--ar:4/3",   tape: "rgba(125,95,158,.4)", trot: "-4deg", z: 5 },
+  { pos: "--x:1%;--y:38%;--w:38%;--tilt:3deg;--ar:4/3.1",   tape: "rgba(180,95,67,.4)",  trot: "3deg",  z: 6 },
+  { pos: "--x:35%;--y:40%;--w:37%;--tilt:-2deg;--ar:4/3",   tape: "rgba(53,104,93,.4)",  trot: "-4deg", z: 7 },
+  { pos: "--x:67%;--y:38%;--w:33%;--tilt:4deg;--ar:4/3",    tape: "rgba(125,95,158,.4)", trot: "-2deg", z: 8 }
 ];
 WORKS.forEach((w, i) => {
   const s = SLOTS[i] || SLOTS[4];
