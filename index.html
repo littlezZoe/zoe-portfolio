@@ -386,7 +386,7 @@
     <div class="hero-art" data-page-node-id="fo0K0kSiYvSAXh3iqSIQoh">
       <!-- 照片墙：作品封面自动贴上来，猫猫站长在中间压轴 -->
       <div class="photo-wall" id="photoWall">
-        <div class="polaroid static" style="--x:30%;--y:60%;--w:36%;--tilt:5deg;--ar:4/4.2;--tape:rgba(53,104,93,.42);--tape-rot:-6deg;--z:9">
+        <div class="polaroid static" style="--x:32%;--y:57%;--w:36%;--tilt:5deg;--ar:4/4.2;--tape:rgba(53,104,93,.42);--tape-rot:-6deg;--z:8">
           <div class="ph-doodle">
             <!-- 手绘线稿猫 -->
             <svg viewBox="0 0 200 170" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -834,25 +834,32 @@ const catCard = document.querySelector("#photoWall .polaroid.static");
 /* 每张照片的专属位置：横纵坐标 / 宽度 / 歪斜角 / 照片比例 / 胶带颜色 / 层级 */
 const SLOTS = [
   { pos: "--x:0%;--y:0%;--w:38%;--tilt:-5deg;--ar:4/3",     tape: "rgba(53,104,93,.4)",  trot: "-5deg", z: 1 },
-  { pos: "--x:33%;--y:3%;--w:38%;--tilt:3deg;--ar:4/3.4",   tape: "rgba(180,95,67,.4)",  trot: "4deg",  z: 2 },
+  { pos: "--x:33%;--y:2%;--w:38%;--tilt:3deg;--ar:4/3.4",   tape: "rgba(180,95,67,.4)",  trot: "4deg",  z: 2 },
   { pos: "--x:64%;--y:1%;--w:36%;--tilt:-3deg;--ar:4/3",    tape: "rgba(79,118,160,.4)", trot: "-3deg", z: 3 },
-  { pos: "--x:12%;--y:20%;--w:37%;--tilt:2deg;--ar:4/3.2",  tape: "rgba(169,127,44,.4)", trot: "5deg",  z: 4 },
-  { pos: "--x:53%;--y:21%;--w:37%;--tilt:-2deg;--ar:4/3",   tape: "rgba(125,95,158,.4)", trot: "-4deg", z: 5 },
-  { pos: "--x:1%;--y:38%;--w:38%;--tilt:3deg;--ar:4/3.1",   tape: "rgba(180,95,67,.4)",  trot: "3deg",  z: 6 },
-  { pos: "--x:35%;--y:40%;--w:37%;--tilt:-2deg;--ar:4/3",   tape: "rgba(53,104,93,.4)",  trot: "-4deg", z: 7 },
-  { pos: "--x:67%;--y:38%;--w:33%;--tilt:4deg;--ar:4/3",    tape: "rgba(125,95,158,.4)", trot: "-2deg", z: 8 },
-  { pos: "--x:2%;--y:60%;--w:33%;--tilt:-4deg;--ar:886/604",  tape: "rgba(169,127,44,.4)", trot: "-5deg", z: 7 }
+  { pos: "--x:10%;--y:20%;--w:37%;--tilt:2deg;--ar:4/3.2",  tape: "rgba(169,127,44,.4)", trot: "5deg",  z: 4 },
+  { pos: "--x:52%;--y:21%;--w:37%;--tilt:-2deg;--ar:4/3",   tape: "rgba(125,95,158,.4)", trot: "-4deg", z: 5 },
+  { pos: "--x:6%;--y:39%;--w:38%;--tilt:3deg;--ar:4/3.1",   tape: "rgba(180,95,67,.4)",  trot: "3deg",  z: 6 },
+  { pos: "--x:44%;--y:40%;--w:37%;--tilt:-2deg;--ar:4/3",   tape: "rgba(53,104,93,.4)",  trot: "-4deg", z: 7 },
+  { pos: "--x:66%;--y:57%;--w:34%;--tilt:4deg;--ar:4/3",    tape: "rgba(125,95,158,.4)", trot: "-2deg", z: 9 },
+  { pos: "--x:0%;--y:59%;--w:33%;--tilt:-4deg;--ar:886/604",  tape: "rgba(169,127,44,.4)", trot: "-5deg", z: 7 }
 ];
+/* 开场贴墙顺序：每次随机洗牌，猫站长仍压轴最后贴上 */
+const pinOrder = WORKS.map((_, i) => i);
+for (let k = pinOrder.length - 1; k > 0; k--) {
+  const r = Math.floor(Math.random() * (k + 1));
+  [pinOrder[k], pinOrder[r]] = [pinOrder[r], pinOrder[k]];
+}
+const pinDelayOf = i => ((pinOrder.indexOf(i) + 1) * 0.18).toFixed(2) + "s";
 WORKS.forEach((w, i) => {
   const s = SLOTS[i] || SLOTS[4];
   const media = w.img
     ? `<img class="ph" src="${w.wallImg || w.img}" alt="${w.title}" loading="lazy">`
     : `<div class="ph-emoji">✦</div>`;
   catCard.insertAdjacentHTML("beforebegin",
-    `<div class="polaroid" style="${s.pos};--tape:${s.tape};--tape-rot:${s.trot};--z:${s.z};--pin-delay:${(i * 0.18).toFixed(2)}s" data-idx="${i}" title="${w.title}">${media}</div>`);
+    `<div class="polaroid" style="${s.pos};--tape:${s.tape};--tape-rot:${s.trot};--z:${s.z};--pin-delay:${pinDelayOf(i)}" data-idx="${i}" title="${w.title}">${media}</div>`);
 });
 /* 猫站长压轴：所有作品贴完后再上墙 */
-catCard.style.setProperty("--pin-delay", (WORKS.length * 0.18).toFixed(2) + "s");
+catCard.style.setProperty("--pin-delay", ((WORKS.length + 1) * 0.18).toFixed(2) + "s");
 wall.addEventListener("click", e => {
   const p = e.target.closest(".polaroid");
   if (!p || p.classList.contains("static")) return;
@@ -879,10 +886,12 @@ ghBtn.addEventListener("click", e => {
 document.getElementById("ghModalCancel").addEventListener("click", () => { ghModal.hidden = true; });
 ghModal.addEventListener("click", e => { if (e.target === ghModal) ghModal.hidden = true; });
 
+let savedScroll = 0;
 function route() {
   const m = location.hash.match(/^#work\/(\d+)$/);
   if (m && WORKS[+m[1]]) {
     const w = WORKS[+m[1]];
+    savedScroll = window.scrollY;  /* 先记位置，再隐藏主页面（晚了会被压掉） */
     document.body.classList.add("detail-open");
     document.getElementById("workDetail").hidden = false;
     const cover = document.getElementById("detailCover");
@@ -939,10 +948,17 @@ function route() {
     document.body.classList.remove("detail-open");
     document.getElementById("workDetail").hidden = true;
     detailVideo.pause(); detailVideo.removeAttribute("src");
+    /* 回到照片墙时停在上次点进去的位置，别跳回顶上 */
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      window.scrollTo({ top: savedScroll, behavior: "instant" });
+    }));
   }
 }
 window.addEventListener("hashchange", route);
-document.getElementById("backBtn").onclick = () => { location.hash = "#works"; };
+document.getElementById("backBtn").onclick = () => {
+  history.replaceState(null, "", location.pathname + "#works");
+  route();
+};
 route();
 
 /* ---------- 时间线 ---------- */
